@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firstcode.py - Interactive Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 10px 10px 0 0;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .content {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .card h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            min-height: 50px;
+            display: none;
+        }
+        
+        .output.show {
+            display: block;
+        }
+        
+        .output-label {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .output-value {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .error {
+            color: #e74c3c;
+            padding: 12px;
+            background: #fadbd8;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .error.show {
+            display: block;
+        }
+        
+        .loading {
+            display: none;
+            color: #667eea;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 0 0 10px 10px;
+            padding: 20px 30px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Firstcode.py - Interactive Application</h1>
+            <p>Python Learning Project with Live Backend Integration</p>
+        </div>
+        
+        <div class="content">
+            <!-- Add Numbers Card -->
+            <div class="card">
+                <h2>🔢 Add Numbers</h2>
+                <form id="addForm" onsubmit="handleAdd(event)">
+                    <div class="form-group">
+                        <label for="num1">First Number</label>
+                        <input type="number" id="num1" name="num1" placeholder="Enter first number" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="num2">Second Number</label>
+                        <input type="number" id="num2" name="num2" placeholder="Enter second number" step="any" required>
+                    </div>
+                    <button type="submit">Calculate Sum</button>
+                    <div class="loading" id="addLoading"><span class="spinner"></span>Processing...</div>
+                </form>
+                <div class="error" id="addError"></div>
+                <div class="output" id="addOutput">
+                    <div class="output-label">Result</div>
+                    <div class="output-value" id="addResult"></div>
+                </div>
+            </div>
+            
+            <!-- Process Text Card -->
+            <div class="card">
+                <h2>📝 Process Text</h2>
+                <form id="textForm" onsubmit="handleText(event)">
+                    <div class="form-group">
+                        <label for="textInput">Enter Something</label>
+                        <textarea id="textInput" name="textInput" placeholder="Enter any text here..." required></textarea>
+                    </div>
+                    <button type="submit">Process Text</button>
+                    <div class="loading" id="textLoading"><span class="spinner"></span>Processing...</div>
+                </form>
+                <div class="error" id="textError"></div>
+                <div class="output" id="textOutput">
+                    <div class="output-label">Output</div>
+                    <div class="output-value" id="textResult"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Thanks Karthi! | Created for Python Learning | Backend-Powered Interactive Web Application</p>
+        </div>
+    </div>
+    
+    <script>
+        async function handleAdd(event) {
+            event.preventDefault();
+            
+            const num1 = document.getElementById('num1').value;
+            const num2 = document.getElementById('num2').value;
+            const loading = document.getElementById('addLoading');
+            const error = document.getElementById('addError');
+            const output = document.getElementById('addOutput');
+            const result = document.getElementById('addResult');
+            
+            // Reset UI
+            error.classList.remove('show');
+            output.classList.remove('show');
+            loading.classList.add('show');
+            
+            try {
+                const response = await fetch('/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        num1: num1,
+                        num2: num2
+                    })
+                });
+                
+                const data = await response.json();
+                loading.classList.remove('show');
+                
+                if (data.success) {
+                    result.textContent = data.result;
+                    output.classList.add('show');
+                } else {
+                    error.textContent = data.error;
+                    error.classList.add('show');
+                }
+            } catch (err) {
+                loading.classList.remove('show');
+                error.textContent = 'Error: ' + err.message;
+                error.classList.add('show');
+            }
+        }
+        
+        async function handleText(event) {
+            event.preventDefault();
+            
+            const text = document.getElementById('textInput').value;
+            const loading = document.getElementById('textLoading');
+            const error = document.getElementById('textError');
+            const output = document.getElementById('textOutput');
+            const result = document.getElementById('textResult');
+            
+            // Reset UI
+            error.classList.remove('show');
+            output.classList.remove('show');
+            loading.classList.add('show');
+            
+            try {
+                const response = await fetch('/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: text
+                    })
+                });
+                
+                const data = await response.json();
+                loading.classList.remove('show');
+                
+                if (data.success) {
+                    result.textContent = data.result;
+                    output.classList.add('show');
+                } else {
+                    error.textContent = data.error;
+                    error.classList.add('show');
+                }
+            } catch (err) {
+                loading.classList.remove('show');
+                error.textContent = 'Error: ' + err.message;
+                error.classList.add('show');
+            }
+        }
+    </script>
+</body>
+</html>

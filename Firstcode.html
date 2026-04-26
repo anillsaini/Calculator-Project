@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        
+        .code-section {
+            margin-bottom: 30px;
+        }
+        
+        .code-section h2 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .keyword { color: #c678dd; }
+        .function { color: #61afef; }
+        .string { color: #98c379; }
+        .number { color: #d19a66; }
+        .comment { color: #5c6370; }
+        
+        .features {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        
+        .features h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+        
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Firstcode.py</h1>
+            <p>Python Learning Project</p>
+        </div>
+        
+        <div class="content">
+            <div class="description">
+                <strong>Description:</strong> This Python program demonstrates basic functions for adding numbers and handling user input.
+            </div>
+            
+            <div class="code-section">
+                <h2>Complete Code</h2>
+                <pre><span class="keyword">print</span> (<span class="string">'Thanks Karthi'</span>)
+
+<span class="keyword">def</span> <span class="function">add_numbers</span>(a, b):
+    <span class="keyword">return</span> a + b
+
+<!-- <span class="keyword">def</span> <span class="function">get_and_print</span>():
+    user_input = <span class="function">input</span>(<span class="string">"Enter something: "</span>)
+    <span class="keyword">print</span>(<span class="string">"You entered:"</span>, user_input)
+--> 
+<span class="keyword">def</span> <span class="function">add_with_input</span>():
+    num1 = <span class="function">float</span>(<span class="function">input</span>(<span class="string">"Enter first number: "</span>))
+    num2 = <span class="function">float</span>(<span class="function">input</span>(<span class="string">"Enter second number: "</span>))
+    result = <span class="function">add_numbers</span>(num1, num2)
+    <span class="keyword">print</span>(<span class="string">f"The sum of {num1} and {num2} is {result}"</span>)
+
+<span class="function">add_with_input</span>()</pre>
+            </div>
+            
+            <div class="features">
+                <h3>Program Features</h3>
+                <ul>
+                    <li>Welcome message: Thanks to Karthi</li>
+                    <li>Add two numbers function</li>
+                    <li>User input handling</li>
+                    <li>Dynamic calculation and output formatting</li>
+                    <li>Function composition and reusability</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Created for Python Learning | Generated on April 26, 2026</p>
+        </div>
+    </div>
+</body>
+</html>
